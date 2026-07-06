@@ -1,5 +1,5 @@
 import { Task } from "@/types/board";
-
+import { motion } from "framer-motion";
 interface TaskCardProps {
   task: Task;
   onClick: () => void;
@@ -18,9 +18,26 @@ export default function TaskCard({
   };
 
   return (
- <div className="rounded-lg shadow p-4 mb-3 transition
-                bg-white text-black
-                dark:bg-gray-700 dark:text-white">
+ <motion.div
+  layout
+  initial={{ opacity: 0, scale: 0.95, y: 20 }}
+  animate={{ opacity: 1, scale: 1, y: 0 }}
+  exit={{ opacity: 0, scale: 0.95 }}
+  whileHover={{
+    scale: 1.02,
+    y: -4,
+  }}
+  whileTap={{ scale: 0.98 }}
+  transition={{
+    duration: 0.25,
+    ease: "easeOut",
+  }}
+  className="rounded-xl bg-white dark:bg-gray-700
+             text-black dark:text-white
+             border border-gray-200 dark:border-gray-600
+             shadow-md hover:shadow-xl
+             p-5 mb-4"
+>
 
       {/* Card Content */}
       <div onClick={onClick} className="cursor-pointer">
@@ -28,7 +45,9 @@ export default function TaskCard({
           <h3 className="font-semibold">{task.title}</h3>
 
           <span
-            className={`text-white text-xs px-2 py-1 rounded ${priorityColor[task.priority]}`}
+            className={`text-white text-xs font-semibold
+            px-3 py-1 rounded-full shadow-sm
+            ${priorityColor[task.priority]}`}
           >
             {task.priority}
           </span>
@@ -42,7 +61,10 @@ export default function TaskCard({
           {task.labels.map((label) => (
             <span
               key={label}
-              className="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded-full"
+              className="bg-blue-100 dark:bg-blue-900
+           text-blue-700 dark:text-blue-200
+           text-xs font-medium
+           px-3 py-1 rounded-full"
             >
               {label}
             </span>
@@ -58,29 +80,35 @@ export default function TaskCard({
       {/* Bottom Buttons */}
       <div className="flex justify-between gap-2 mt-4 border-t border-gray-300 dark:border-gray-600 pt-3">
 
-        <button
-          onPointerDown={(e) => e.stopPropagation()}
-          onClick={(e) => {
-            e.stopPropagation();
-            onClick();
-          }}
-          className="px-3 py-1 text-sm bg-blue-500 text-white rounded hover:bg-blue-600"
-        >
-           Edit
-        </button>
+       <motion.button
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }}
+  onPointerDown={(e) => e.stopPropagation()}
+  onClick={(e) => {
+    e.stopPropagation();
+    onClick();
+  }}
+  className="px-4 py-2 rounded-lg bg-blue-500 text-white
+             hover:bg-blue-600 transition"
+>
+  Edit
+</motion.button>
 
-        <button
-          onPointerDown={(e) => e.stopPropagation()}
-          onClick={(e) => {
-            e.stopPropagation();
-            onDelete();
-          }}
-          className="px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600"
-        >
-           Delete
-        </button>
+       <motion.button
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }}
+  onPointerDown={(e) => e.stopPropagation()}
+  onClick={(e) => {
+    e.stopPropagation();
+    onDelete();
+  }}
+  className="px-4 py-2 rounded-lg bg-red-500 text-white
+             hover:bg-red-600 transition"
+>
+  Delete
+</motion.button>
 
       </div>
-    </div>
+    </motion.div>
   );
 }

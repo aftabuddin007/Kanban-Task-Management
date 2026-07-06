@@ -1,7 +1,7 @@
 
 import { Task } from "@/types/board";
 import TaskCard from "./TaskCard";
-
+import { AnimatePresence } from "framer-motion";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import DraggableTask from "./DraggableTask";
 import DroppableColumn from "./DroppableColumn";
@@ -72,14 +72,16 @@ export default function Column({
   items={tasks.map((task) => task.id)}
   strategy={verticalListSortingStrategy}
 >
+  <AnimatePresence mode="popLayout">
   {tasks.map((task) => (
     <DraggableTask
-  key={task.id}
-  task={task}
-  onClick={() => onEditTask(task, columnId)}
-  onDelete={() => onDeleteTask(task.id)}
-/>
+      key={task.id}
+      task={task}
+      onClick={() => onEditTask(task, columnId)}
+      onDelete={() => onDeleteTask(task.id)}
+    />
   ))}
+</AnimatePresence>
 </SortableContext>
       )}
     </div>
