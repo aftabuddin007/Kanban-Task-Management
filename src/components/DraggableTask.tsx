@@ -36,13 +36,18 @@ export default function DraggableTask({
       ref={setNodeRef}
       style={style}
       {...attributes}
-      {...listeners}
     >
-      <TaskCard
-        task={task}
-        onClick={onClick}
-        onDelete={onDelete}
-      />
+      {/* Drag Handle */}
+      <div
+        {...listeners}
+        className="cursor-grab active:cursor-grabbing"
+      >
+        <TaskCard
+          task={task}
+          onClick={onClick}
+          onDelete={onDelete}
+        />
+      </div>
     </div>
   );
 }

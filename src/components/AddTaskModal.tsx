@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { Task } from "@/types/board";
+import { useEffect, useState } from "react";
 
 interface AddTaskModalProps {
   isOpen: boolean;
   onClose: () => void;
+
   onSave: (task: {
     title: string;
     description: string;
@@ -13,12 +15,18 @@ interface AddTaskModalProps {
     dueDate: string;
     labels: string[];
   }) => void;
+
+  task?: Task | null;
+
+  darkMode: boolean;
 }
 
 export default function AddTaskModal({
   isOpen,
   onClose,
   onSave,
+  task,
+  darkMode,
 }: AddTaskModalProps) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -27,39 +35,78 @@ export default function AddTaskModal({
   const [dueDate, setDueDate] = useState("");
   const [labels, setLabels] = useState("");
 
-  if (!isOpen) return null;
-
+  
+useEffect(() => {
+  if (task) {
+    setTitle(task.title);
+    setDescription(task.description);
+    setAssignee(task.assignee);
+    setPriority(task.priority);
+    setDueDate(task.dueDate);
+    setLabels(task.labels.join(", "));
+  } else {
+    setTitle("");
+    setDescription("");
+    setAssignee("");
+    setPriority("Medium");
+    setDueDate("");
+    setLabels("");
+  }
+}, [task, isOpen]);
+if (!isOpen) return null;
   return (
     <div className="fixed inset-0 bg-black/50 flex justify-center items-center">
-      <div className="bg-white rounded-xl p-6 w-[450px]">
+     <div
+  className={`rounded-xl p-6 w-[450px] transition-colors duration-300 ${
+    darkMode
+      ? "bg-gray-800 text-white"
+      : "bg-white text-gray-900"
+  }`}
+>
 
         <h2 className="text-2xl font-bold mb-4">
-          Add New Task
-        </h2>
+  {task ? "Edit Task" : "Add New Task"}
+</h2>
 
         <input
-          className="w-full border p-2 rounded mb-3"
+         className={`w-full border rounded p-2 mb-3 transition-colors ${
+  darkMode
+    ? "bg-gray-700 border-gray-600 text-white placeholder-gray-400"
+    : "bg-white border-gray-300 text-black"
+}`}
           placeholder="Title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
 
         <textarea
-          className="w-full border p-2 rounded mb-3"
+          className={`w-full border rounded p-2 mb-3 ${
+  darkMode
+    ? "bg-gray-700 border-gray-600 text-white"
+    : "bg-white border-gray-300 text-black"
+}`}
           placeholder="Description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
 
         <input
-          className="w-full border p-2 rounded mb-3"
+         className={`w-full border rounded p-2 mb-3 ${
+  darkMode
+    ? "bg-gray-700 border-gray-600 text-white"
+    : "bg-white border-gray-300 text-black"
+}`}
           placeholder="Assignee"
           value={assignee}
           onChange={(e) => setAssignee(e.target.value)}
         />
 
         <select
-          className="w-full border p-2 rounded mb-3"
+         className={`w-full border rounded p-2 mb-3 ${
+  darkMode
+    ? "bg-gray-700 border-gray-600 text-white"
+    : "bg-white border-gray-300 text-black"
+}`}
           value={priority}
           onChange={(e) =>
             setPriority(e.target.value as "High" | "Medium" | "Low")
@@ -72,13 +119,21 @@ export default function AddTaskModal({
 
         <input
           type="date"
-          className="w-full border p-2 rounded mb-3"
+         className={`w-full border rounded p-2 mb-3 ${
+  darkMode
+    ? "bg-gray-700 border-gray-600 text-white"
+    : "bg-white border-gray-300 text-black"
+}`}
           value={dueDate}
           onChange={(e) => setDueDate(e.target.value)}
         />
 
         <input
-          className="w-full border p-2 rounded mb-5"
+         className={`w-full border rounded p-2 mb-3 ${
+  darkMode
+    ? "bg-gray-700 border-gray-600 text-white"
+    : "bg-white border-gray-300 text-black"
+}`}
           placeholder="Labels (comma separated)"
           value={labels}
           onChange={(e) => setLabels(e.target.value)}
@@ -87,7 +142,7 @@ export default function AddTaskModal({
         <div className="flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded bg-gray-300"
+            className="px-4 py-2 rounded bg-red-500"
           >
             Cancel
           </button>
