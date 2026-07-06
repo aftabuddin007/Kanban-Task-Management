@@ -319,7 +319,7 @@ if (loading) {
     }`}
   />
 </div>
-<div className="flex justify-end mb-5">
+<div className="flex justify-end mb-5 p-1">
   <select
   aria-label="Filter tasks by priority"
     value={priorityFilter}
