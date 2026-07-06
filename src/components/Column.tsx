@@ -1,22 +1,30 @@
 
-import { Task } from "@/types/Board";
+import { Task } from "@/types/board";
 import TaskCard from "./TaskCard";
 
-
+import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import DraggableTask from "./DraggableTask";
+import DroppableColumn from "./DroppableColumn";
 interface ColumnProps {
   title: string;
   tasks: Task[];
   columnId: string;
   onAddTask: (columnId: string) => void;
+  onEditTask: (task: Task, columnId: string) => void;
+  onDeleteTask: (taskId: string, columnId: string) => void;
 }
 export default function Column({
   title,
   tasks,
   columnId,
   onAddTask,
-}: ColumnProps)  {
+  onEditTask,
+  onDeleteTask,
+}: ColumnProps){
   return (
-    <div className="min-w-[300px] bg-gray-100 rounded-xl p-4">
+    
+<DroppableColumn id={columnId}>
+<div className="min-w-[300px] bg-gray-100 rounded-xl p-4">
       <h2 className="font-bold text-lg mb-4">{title}</h2>
 
       <button
@@ -31,13 +39,21 @@ export default function Column({
           No Tasks
         </div>
       ) : (
-        tasks.map((task) => (
-          <TaskCard
-            key={task.id}
-            task={task}
-          />
-        ))
+        <SortableContext
+  items={tasks.map((task) => task.id)}
+  strategy={verticalListSortingStrategy}
+>
+  {tasks.map((task) => (
+    <DraggableTask
+      key={task.id}
+      task={task}
+      onClick={() => onEditTask(task, columnId)}
+      onDelete={() => onDeleteTask(task.id, columnId)}
+    />
+  ))}
+</SortableContext>
       )}
     </div>
+    </DroppableColumn>
   );
 }

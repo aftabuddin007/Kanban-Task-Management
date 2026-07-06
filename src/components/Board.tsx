@@ -1,10 +1,15 @@
 "use client";
 
-import { Columns } from "@/types/Board";
-import Column from "./Column";
+import { Columns,Task } from "@/types/board";
+import { deleteTask } from "@/lib/boardUtils";
 import { useState } from "react";
-import ColumnComponent from "./Column";
-
+import Column from "./Column";
+import AddTaskModal from "./AddTaskModal";
+import {
+  DndContext,
+  closestCenter,
+  DragEndEvent,
+} from "@dnd-kit/core";
 const initialColumns :Columns[]= [
   {
     id: "backlog",
@@ -59,46 +64,80 @@ const initialColumns :Columns[]= [
 
 export default function Board() {
 const [columns, setColumns] = useState<Columns[]>(initialColumns);
+const [isModalOpen, setIsModalOpen] = useState(false);
+const [selectedColumnId, setSelectedColumnId] = useState("");
 const addTask = (columnId: string) => {
-  const title = prompt("Enter Task Title");
+  setSelectedColumnId(columnId);
+  setIsModalOpen(true);
+};
+const editTask = (task: Task, columnId: string) => {
 
-  if (!title) return;
-
+  setSelectedColumnId(columnId);
+  setIsModalOpen(true);
+};
+const saveTask = (task: {
+  title: string;
+  description: string;
+  assignee: string;
+  priority: "High" | "Medium" | "Low";
+  dueDate: string;
+  labels: string[];
+}) => {
   const newTask = {
     id: Date.now().toString(),
-    title,
-    description: "",
-    assignee: "Unassigned",
-    priority: "Medium" as const,
-    dueDate: "",
-    labels: [],
+    ...task,
   };
 
   setColumns((prev) =>
     prev.map((column) =>
-      column.id === columnId
-        ? { ...column, tasks: [...column.tasks, newTask] }
+      column.id === selectedColumnId
+        ? {
+            ...column,
+            tasks: [...column.tasks, newTask],
+          }
         : column
     )
   );
+
+  setIsModalOpen(false);
 };
-  return (
-    <div className="min-h-screen text-gray-900 bg-gray-200 p-6">
-      <h1 className="text-3xl font-bold mb-6">
-        Kanban Board
-      </h1>
-        
-      <div className="flex gap-5 overflow-x-auto">
-        {columns.map((column) => (
-          <ColumnComponent
-  key={column.id}
-  columnId={column.id}
-  title={column.title}
-  tasks={column.tasks}
-  onAddTask={addTask}
-/>
-        ))}
-      </div>
-    </div>
-  );
+const handleDeleteTask = (taskId: string, columnId: string) => {
+  setColumns((prev) => deleteTask(prev, columnId, taskId));
+};
+const handleDragEnd = (event: DragEndEvent) => {
+  console.log("ACTIVE:", event.active.id);
+  console.log("OVER:", event.over?.id);
+};
+ return (
+  <div className="min-h-screen text-gray-900 bg-gray-200 p-6">
+    <h1 className="text-3xl font-bold mb-6">
+      Kanban Board
+    </h1>
+
+   <DndContext
+  collisionDetection={closestCenter}
+  onDragEnd={handleDragEnd}
+>
+  <div className="flex gap-5 overflow-x-auto">
+    {columns.map((column) => (
+      <Column
+        key={column.id}
+        columnId={column.id}
+        title={column.title}
+        tasks={column.tasks}
+        onAddTask={addTask}
+        onEditTask={editTask}
+        onDeleteTask={handleDeleteTask}
+      />
+    ))}
+  </div>
+</DndContext>
+
+    <AddTaskModal
+      isOpen={isModalOpen}
+      onClose={() => setIsModalOpen(false)}
+      onSave={saveTask}
+    />
+  </div>
+);
 }
