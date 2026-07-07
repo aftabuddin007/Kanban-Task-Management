@@ -56,7 +56,7 @@ p-5 mb-4 cursor-pointer relative"
           </span>
         </div>
 
-        <p className="text-gray-600 dark:text-gray-300 text-sm mt-2">
+        <p className="text-gray-600 dark:text-gray-300 text-sm p-1 mt-2">
           {task.description}
         </p>
 
