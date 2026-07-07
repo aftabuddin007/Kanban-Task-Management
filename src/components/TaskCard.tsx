@@ -1,5 +1,6 @@
 import { Task } from "@/types/board";
 import { motion } from "framer-motion";
+
 interface TaskCardProps {
   task: Task;
   onClick: () => void;
@@ -18,29 +19,31 @@ export default function TaskCard({
   };
 
   return (
- <motion.div
-  layout
-  initial={{ opacity: 0, scale: 0.95, y: 20 }}
-  animate={{ opacity: 1, scale: 1, y: 0 }}
-  exit={{ opacity: 0, scale: 0.95 }}
-  whileHover={{
-    scale: 1.02,
-    y: -4,
-  }}
-  whileTap={{ scale: 0.98 }}
-  transition={{
-    duration: 0.25,
-    ease: "easeOut",
-  }}
-  className="rounded-xl bg-white dark:bg-gray-700
-             text-black dark:text-white
-             border border-gray-200 dark:border-gray-600
-             shadow-md hover:shadow-xl
-             p-5 mb-4"
->
+    <motion.div
+      layout
+      initial={{ opacity: 0, scale: 0.95, y: 20 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      whileHover={{
+        scale: 1.02,
+        y: -4,
+      }}
+      whileTap={{ scale: 0.98 }}
+      transition={{
+        duration: 0.25,
+        ease: "easeOut",
+      }}
 
+    
+      onClick={onClick}
+     className="group rounded-xl bg-white dark:bg-gray-700
+text-black dark:text-white
+border border-gray-200 dark:border-gray-600
+shadow-md hover:shadow-xl
+p-5 mb-4 cursor-pointer relative"
+    >
       {/* Card Content */}
-      <div onClick={onClick} className="cursor-pointer">
+      <div>
         <div className="flex justify-between items-center">
           <h3 className="font-semibold">{task.title}</h3>
 
@@ -62,9 +65,9 @@ export default function TaskCard({
             <span
               key={label}
               className="bg-blue-100 dark:bg-blue-900
-           text-blue-700 dark:text-blue-200
-           text-xs font-medium
-           px-3 py-1 rounded-full"
+                         text-blue-700 dark:text-blue-200
+                         text-xs font-medium
+                         px-3 py-1 rounded-full"
             >
               {label}
             </span>
@@ -79,35 +82,31 @@ export default function TaskCard({
 
       {/* Bottom Buttons */}
       <div className="flex justify-between gap-2 mt-4 border-t border-gray-300 dark:border-gray-600 pt-3">
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            onClick();
+          }}
+          className="px-4 py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600 transition"
+        >
+          Edit
+        </motion.button>
 
-       <motion.button
-  whileHover={{ scale: 1.05 }}
-  whileTap={{ scale: 0.95 }}
-  onPointerDown={(e) => e.stopPropagation()}
-  onClick={(e) => {
-    e.stopPropagation();
-    onClick();
-  }}
-  className="px-4 py-2 rounded-lg bg-blue-500 text-white
-             hover:bg-blue-600 transition"
->
-  Edit
-</motion.button>
-
-       <motion.button
-  whileHover={{ scale: 1.05 }}
-  whileTap={{ scale: 0.95 }}
-  onPointerDown={(e) => e.stopPropagation()}
-  onClick={(e) => {
-    e.stopPropagation();
-    onDelete();
-  }}
-  className="px-4 py-2 rounded-lg bg-red-500 text-white
-             hover:bg-red-600 transition"
->
-  Delete
-</motion.button>
-
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete();
+          }}
+          className="px-4 py-2 rounded-lg bg-red-500 text-white hover:bg-red-600 transition"
+        >
+          Delete
+        </motion.button>
       </div>
     </motion.div>
   );

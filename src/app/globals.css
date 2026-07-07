@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
+/* Enable class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #1c1b1b;
+  --background: #f3f4f6;
+  --foreground: #111827;
+}
+
+.dark {
+  --background: #111827;
   --foreground: #ffffff;
 }
 
@@ -12,14 +19,6 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #100f0f;
-    --foreground: #ededed;
-  }
-}
-
 
 body {
   background: var(--background);

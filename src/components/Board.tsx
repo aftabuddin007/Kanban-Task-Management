@@ -1,7 +1,7 @@
 "use client";
 
 import { Columns,Task } from "@/types/board";
-import { deleteTask } from "@/lib/boardUtils";
+import { deleteTask, moveTask } from "@/lib/boardUtils";
 import { useState ,useEffect} from "react";
 
 
@@ -178,68 +178,16 @@ const handleDragEnd = (event: DragEndEvent) => {
 
   if (!over) return;
 
-  const activeId = active.id.toString();
-  const overId = over.id.toString();
-
-  if (activeId === overId) return;
-
-  let sourceColumn: Columns | undefined;
-  let destinationColumn: Columns | undefined;
-  let draggedTask: Task | undefined;
-
-  // Find source column and dragged task
-  for (const column of columns) {
-    const task = column.tasks.find((t) => t.id === activeId);
-
-    if (task) {
-      sourceColumn = column;
-      draggedTask = task;
-      break;
-    }
-  }
-
-  if (!sourceColumn || !draggedTask) return;
-
-  // If dropped on a column
-  destinationColumn = columns.find((c) => c.id === overId);
-
-  // If dropped on another task
-  if (!destinationColumn) {
-    for (const column of columns) {
-      const task = column.tasks.find((t) => t.id === overId);
-
-      if (task) {
-        destinationColumn = column;
-        break;
-      }
-    }
-  }
-
-  if (!destinationColumn) return;
-
-  if (sourceColumn.id === destinationColumn.id) return;
+  if (active.id === over.id) return;
 
   setColumns((prev) =>
-    prev.map((column) => {
-      // Remove from source
-      if (column.id === sourceColumn!.id) {
-        return {
-          ...column,
-          tasks: column.tasks.filter((t) => t.id !== activeId),
-        };
-      }
-
-      // Add to destination
-      if (column.id === destinationColumn!.id) {
-        return {
-          ...column,
-          tasks: [...column.tasks, draggedTask!],
-        };
-      }
-
-      return column;
-    })
+    moveTask(
+      prev,
+      active.id.toString(),
+      over.id.toString()
+    )
   );
+
   toast.success("Task Moved");
 };
 
@@ -268,13 +216,14 @@ if (loading) {
   );
 }
  return (
+ <div className={darkMode ? "dark" : ""}>
   <div
-  className={`min-h-screen p-6 transition-colors duration-300 ${
-    darkMode
-      ? "bg-gray-900 text-white"
-      : "bg-gray-200 text-gray-900"
-  }`}
->
+    className={`min-h-screen p-6 transition-colors duration-300 ${
+      darkMode
+        ? "bg-gray-900 text-white"
+        : "bg-gray-200 text-gray-900"
+    }`}
+  >
     <div className="flex justify-between items-center mb-6">
 
   <div>
@@ -386,5 +335,6 @@ if (loading) {
   darkMode={darkMode}
 />
   </div>
+    </div>
 );
 };
