@@ -56,7 +56,7 @@ p-5 mb-4 cursor-pointer relative"
           </span>
         </div>
 
-        <p className="text-gray-600 dark:text-gray-300 text-sm p-1 mt-2">
+        <p className="text-gray-600 dark:text-gray-300 text-sm mt-2">
           {task.description}
         </p>
 
@@ -81,7 +81,7 @@ p-5 mb-4 cursor-pointer relative"
       </div>
 
       {/* Bottom Buttons */}
-      <div className="flex justify-between gap-2 mt-4 border-t border-gray-300 dark:border-gray-600 pt-3">
+      <div className="flex justify-between gap-2 mt-3 border-t border-gray-300 dark:border-gray-600 pt-3">
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
