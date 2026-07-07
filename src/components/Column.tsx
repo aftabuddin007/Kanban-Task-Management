@@ -52,7 +52,7 @@ export default function Column({
 </h2>
       <button
         onClick={() => onAddTask(columnId)}
-        className="w-full mb-4 rounded bg-blue-600 px-3 py-2 text-white hover:bg-blue-700"
+        className="w-full mb-4 rounded bg-blue-600 px-3 py-2 text-white hover:bg-blue-700 cursor-pointer"
       >
         + Add Task
       </button>
