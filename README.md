@@ -69,7 +69,7 @@ A modern Kanban Task Management application built with **Next.js**, **TypeScript
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone [<your-repository-url>](https://github.com/aftabuddin007/Kanban-Task-Management)
 ```
 
 ### 2. Navigate to the project
