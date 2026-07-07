@@ -90,7 +90,7 @@ p-5 mb-4 cursor-pointer relative"
             e.stopPropagation();
             onClick();
           }}
-          className="px-4 py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600 transition"
+          className="px-4 cursor-pointer py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600 transition"
         >
           Edit
         </motion.button>
@@ -103,7 +103,7 @@ p-5 mb-4 cursor-pointer relative"
             e.stopPropagation();
             onDelete();
           }}
-          className="px-4 py-2 rounded-lg bg-red-500 text-white hover:bg-red-600 transition"
+          className="px-4 py-2  rounded-lg bg-red-500 text-white hover:bg-red-600 transition cursor-pointer"
         >
           Delete
         </motion.button>

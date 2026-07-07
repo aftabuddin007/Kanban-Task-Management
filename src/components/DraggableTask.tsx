@@ -46,7 +46,7 @@ export default function DraggableTask({
         {...listeners}
         type="button"
         aria-label="Drag task"
-             className="absolute top-3 right-3 z-20 rounded-md p-1 cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-gray-200 dark:hover:bg-gray-600"
+             className="opacity-0 group-hover:opacity-100 transition-all duration-200 p-1 rounded-md hover:bg-gray-200 dark:hover:bg-gray-600 cursor-grab active:cursor-grabbing"
         onClick={(e) => e.stopPropagation()}
       >
         <GripVertical size={18} />
